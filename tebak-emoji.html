@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tebak Emoji</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#7b2ff7,#f107a3);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+padding:15px;
+}
+
+.card{
+background:#fff;
+width:100%;
+max-width:420px;
+padding:20px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+h2{
+color:#e91e63;
+margin-bottom:15px;
+}
+
+#emoji{
+font-size:55px;
+margin:20px 0;
+}
+
+input{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:2px solid pink;
+margin:10px 0;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:13px;
+border:none;
+border-radius:10px;
+background:#ff4081;
+color:white;
+font-size:17px;
+margin-top:10px;
+}
+
+button:active{
+transform:scale(.97);
+}
+
+#hasil{
+margin-top:15px;
+font-weight:bold;
+font-size:18px;
+}
+
+#quote{
+margin-top:15px;
+color:#ff4081;
+font-style:italic;
+}
+
+.home{
+background:#3f51b5;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<h2>😊 Tebak Emoji 😊</h2>
+
+<div id="emoji"></div>
+
+<input
+id="jawaban"
+placeholder="Jawaban kamu...">
+
+<button onclick="cek()">
+Jawab
+</button>
+
+<div id="hasil"></div>
+
+<div id="quote"></div>
+
+<button
+class="home"
+onclick="location.href='../home.html'">
+🏠 Home
+</button>
+
+</div>
+
+<script>
+
+let nomor=0;
+let score=Number(localStorage.getItem("score"))||0;
+
+const data=[
+
+{
+emoji:"🍚🔥",
+jawab:"nasi panas"
+},
+
+{
+emoji:"🍜🥚",
+jawab:"mie telor"
+},
+
+{
+emoji:"🍔",
+jawab:"burger"
+},
+
+{
+emoji:"🍕",
+jawab:"pizza"
+},
+
+{
+emoji:"🍩☕",
+jawab:"donat"
+}
+
+];
+
+const quotes=[
+"Kamu selalu manis di mataku ❤️",
+"Aku bangga punya kamu 🥰",
+"Kamu adalah hadiah terindah ❤️",
+"Aku akan selalu memilihmu 💕",
+"Semoga kita terus bersama 🤍"
+];
+
+tampil();
+
+function tampil(){
+
+if(nomor>=data.length){
+
+document.getElementById("emoji").innerHTML="🎉";
+
+document.getElementById("hasil").innerHTML=
+"Game selesai!<br>Score : "+score;
+
+document.getElementById("quote").innerHTML=
+quotes[Math.floor(Math.random()*quotes.length)];
+
+localStorage.setItem("score",score);
+
+document.getElementById("jawaban").style.display="none";
+
+return;
+
+}
+
+document.getElementById("emoji").innerHTML=
+data[nomor].emoji;
+
+document.getElementById("jawaban").value="";
+
+}
+
+function cek(){
+
+let isi=document
+.getElementById("jawaban")
+.value
+.toLowerCase()
+.trim();
+
+if(isi==data[nomor].jawab){
+
+score+=10;
+
+document.getElementById("hasil").innerHTML=
+"✅ Benar! +10";
+
+}else{
+
+document.getElementById("hasil").innerHTML=
+"❌ Jawaban: "+data[nomor].jawab;
+
+}
+
+nomor++;
+
+setTimeout(tampil,900);
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Girlfriend Day ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff4d88,#ff9ec4,#ffd6e7);
+min-height:100vh;
+overflow-x:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.container{
+width:100%;
+max-width:430px;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(15px);
+padding:25px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 10px 35px rgba(0,0,0,.25);
+animation:fadeIn 1.2s;
+position:relative;
+z-index:10;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+h1{
+color:white;
+font-size:30px;
+margin-bottom:10px;
+text-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+
+h2{
+color:white;
+margin:15px 0;
+}
+
+.foto{
+width:220px;
+height:220px;
+border-radius:50%;
+object-fit:cover;
+border:6px solid white;
+box-shadow:0 0 25px rgba(255,255,255,.8);
+animation:putar 6s ease-in-out infinite alternate;
+}
+
+@keyframes putar{
+from{
+transform:scale(1);
+}
+to{
+transform:scale(1.05);
+}
+}
+
+#nama{
+font-size:18px;
+font-weight:bold;
+color:#fff;
+margin-top:15px;
+}
+
+.text{
+margin-top:15px;
+color:white;
+line-height:1.7;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:40px;
+margin-top:15px;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.03);
+}
+
+.suratBtn{
+background:#ff2d75;
+color:white;
+}
+
+.gameBtn{
+background:#3f51b5;
+color:white;
+}
+
+#surat{
+display:none;
+margin-top:20px;
+padding:20px;
+background:white;
+border-radius:20px;
+color:#444;
+line-height:1.8;
+animation:muncul .5s;
+}
+
+@keyframes muncul{
+from{
+opacity:0;
+transform:scale(.9);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+.timer{
+margin-top:20px;
+background:rgba(255,255,255,.2);
+padding:15px;
+border-radius:15px;
+color:white;
+font-weight:bold;
+}
+
+.heart{
+position:fixed;
+top:-30px;
+animation:jatuh linear forwards;
+pointer-events:none;
+z-index:1;
+}
+
+@keyframes jatuh{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(120vh) rotate(360deg);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💖 Happy Girlfriend Day 💖</h1>
+
+<img src="foto1.jpg" class="foto">
+
+<div id="nama"></div>
+
+<p class="text">
+Terima kasih sudah menjadi bagian terindah dalam hidupku.
+Semoga kita selalu bersama dalam suka maupun duka. ❤️
+</p>
+
+<div class="timer">
+⏳ Bersama selama:
+<div id="lama"></div>
+</div>
+
+<button class="suratBtn" onclick="bukaSurat()">
+💌 Buka Surat Cinta
+</button>
+<button class="gameBtn" onclick="window.location.href='home.html'">
+🎮 Masuk ke Game
+</button>
+
+  <div id="surat">
+
+<h2 style="color:#ff2d75;">💌 Surat Cinta Untukmu 💌</h2>
+
+<p style="text-align:left;line-height:1.8;">
+
+Sayangku tercinta ❤️,
+
+Selamat Hari Girlfriend Day.
+
+Aku ingin mengucapkan terima kasih karena kamu sudah hadir dalam hidupku. Mungkin selama kita bersama ada banyak tawa, ada juga air mata, ada salah paham, dan ada banyak cerita yang sudah kita lewati. Namun dari semua itu, aku belajar bahwa mencintaimu adalah salah satu keputusan terbaik dalam hidupku.
+
+Terima kasih sudah menjadi tempatku pulang, tempatku bercerita, tempatku mengeluh, dan tempatku menemukan rasa nyaman. Kehadiranmu membuat hari-hariku terasa lebih berwarna.
+
+Maaf jika aku masih sering membuatmu kecewa, membuatmu kesal, atau belum bisa menjadi pasangan yang sempurna. Aku akan terus belajar menjadi seseorang yang lebih baik, bukan hanya untuk diriku sendiri, tetapi juga untuk kita.
+
+Aku tidak tahu apa yang akan terjadi di masa depan, tetapi aku berharap semoga kita tetap saling menggenggam tangan, saling percaya, saling menguatkan, dan tetap memilih satu sama lain, apa pun keadaannya.
+
+Terima kasih karena selalu bertahan bersamaku. Semoga senyummu tidak pernah hilang, semoga semua impianmu tercapai, dan semoga aku masih menjadi bagian dari setiap kebahagiaanmu.
+
+Aku bangga memilikimu.
+
+Aku bersyukur dipertemukan denganmu.
+
+Dan aku akan selalu menyayangimu dengan sepenuh hati.
+
+❤️ I Love You More Than Yesterday, But Less Than Tomorrow ❤️
+
+<br><br>
+
+<div style="text-align:center;font-weight:bold;color:#ff2d75;">
+Dengan penuh cinta,<br>
+Untuk cepp syggg ❤️<br>
+Dari aygggg yang selalu sayang kamu 💕
+</div>
+
+</p>
+
+</div>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Logout</title>
+
+<style>
+
+body{
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Arial;
+background:linear-gradient(135deg,#ff4081,#ff80ab);
+}
+
+.box{
+
+background:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+width:90%;
+max-width:350px;
+
+}
+
+button{
+
+width:100%;
+padding:15px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+font-size:17px;
+
+}
+
+.yes{
+
+background:#ff1744;
+color:white;
+
+}
+
+.no{
+
+background:#3f51b5;
+color:white;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>💔 Logout</h2>
+
+<p>Yakin ingin keluar?</p>
+
+<button class="yes" onclick="logout()">
+
+Ya, Keluar
+
+</button>
+
+<button class="no"
+
+onclick="location.href='home.html'">
+
+Batal
+
+</button>
+
+</div>
+
+<script>
+
+function logout(){
+
+localStorage.removeItem("username");
+
+location.href="index.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

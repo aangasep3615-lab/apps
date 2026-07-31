@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tebak Hati</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:linear-gradient(135deg,#ff4d88,#ff99cc);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+padding:15px;
+}
+
+.box{
+background:white;
+width:100%;
+max-width:400px;
+padding:20px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,.3);
+}
+
+h2{
+color:#ff2d75;
+margin-bottom:15px;
+}
+
+#soal{
+font-size:20px;
+margin:20px 0;
+}
+
+button{
+width:100%;
+padding:14px;
+margin:8px 0;
+border:none;
+border-radius:12px;
+background:#ff4081;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#e91e63;
+}
+
+#hasil{
+margin-top:15px;
+font-weight:bold;
+font-size:18px;
+}
+
+#kata{
+margin-top:15px;
+color:#ff2d75;
+font-style:italic;
+}
+
+.home{
+margin-top:15px;
+background:#3f51b5;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>❤️ Tebak Hati ❤️</h2>
+
+<div id="soal"></div>
+
+<div id="pilihan"></div>
+
+<div id="hasil"></div>
+
+<div id="kata"></div>
+
+<button class="home" onclick="location.href='../home.html'">
+🏠 Kembali
+</button>
+
+</div>
+
+<script>
+
+let nomor=0;
+
+let score=Number(localStorage.getItem("score"))||0;
+
+const soal=[
+
+{
+q:"Siapa orang paling spesial di hatiku?",
+a:["Kamu ❤️","Teman","Tetangga","Bos"],
+b:0
+},
+
+{
+q:"Kalau lagi sedih aku pengennya...",
+a:["Sendiri","Dimarahin","Ditemenin kamu ❤️","Kabur"],
+b:2
+},
+
+{
+q:"Aku paling senang kalau kamu...",
+a:["Ngambek","Cuek","Tersenyum ❤️","Marah"],
+b:2
+},
+
+{
+q:"Yang paling berharga buatku adalah...",
+a:["Uang","Mobil","Kamu ❤️","HP"],
+b:2
+}
+
+];
+
+const quotes=[
+
+"Kamu adalah alasan aku tersenyum setiap hari ❤️",
+
+"Aku bersyukur dipertemukan denganmu 🥰",
+
+"Aku berharap kita selalu bersama 💕",
+
+"Cintaku tidak akan habis untukmu ❤️",
+
+"Terima kasih sudah menjadi rumah ternyaman ❤️"
+
+];
+
+tampil();
+
+function tampil(){
+
+if(nomor>=soal.length){
+
+document.getElementById("soal").innerHTML=
+"🎉 Game Selesai";
+
+document.getElementById("pilihan").innerHTML="";
+
+document.getElementById("hasil").innerHTML=
+"Score kamu : "+score;
+
+document.getElementById("kata").innerHTML=
+quotes[Math.floor(Math.random()*quotes.length)];
+
+localStorage.setItem("score",score);
+
+return;
+
+}
+
+document.getElementById("soal").innerHTML=
+soal[nomor].q;
+
+let html="";
+
+for(let i=0;i<4;i++){
+
+html+=`<button onclick="jawab(${i})">${soal[nomor].a[i]}</button>`;
+
+}
+
+document.getElementById("pilihan").innerHTML=html;
+
+}
+
+function jawab(x){
+
+if(x==soal[nomor].b){
+
+score+=10;
+
+document.getElementById("hasil").innerHTML=
+"✅ Benar +10";
+
+}else{
+
+document.getElementById("hasil").innerHTML=
+"❌ Salah";
+
+}
+
+nomor++;
+
+setTimeout(tampil,800);
+
+}
+
+</script>
+
+</body>
+</html>
